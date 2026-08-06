@@ -1,18 +1,18 @@
-import { checkAuth, setCors } from '../lib/mongo.js';
+import { checkAuth, setCors } from '../lib/auth.js';
 
 export default async function handler(req, res) {
-  setCors(res);
-  if (req.method === 'OPTIONS') return res.status(200).end();
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  if (!checkAuth(req)) return res.status(401).json({ error: 'Unauthorized — check your passphrase' });
-
-  const question = (req.body?.question || '').trim();
-  if (!question) return res.status(400).json({ error: 'No question provided' });
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return res.status(500).json({ error: 'GEMINI_API_KEY not set in Vercel env vars' });
-
   try {
+    setCors(res);
+    if (req.method === 'OPTIONS') return res.status(200).end();
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    if (!checkAuth(req)) return res.status(401).json({ error: 'Unauthorized — check your passphrase' });
+
+    const question = (req.body?.question || '').trim();
+    if (!question) return res.status(400).json({ error: 'No question provided' });
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) return res.status(500).json({ error: 'GEMINI_API_KEY not set in Vercel env vars' });
+
     const r = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
       {
@@ -26,11 +26,25 @@ export default async function handler(req, res) {
         })
       }
     );
-    const data = await r.json();
+
+    const raw = await r.text();
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      // Gemini returned something that isn't JSON (rare, but possible on outages)
+      return res.status(502).json({ error: 'Gemini returned an unreadable response: ' + raw.slice(0, 200) });
+    }
+
     if (!r.ok) return res.status(r.status).json({ error: data.error?.message || 'Gemini API error' });
+
     const answer = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No answer returned.';
     return res.status(200).json({ answer });
-  } catch (e) {
-    return res.status(500).json({ error: e.message });
+
+  } catch (err) {
+    // Last-resort guard: always send JSON, never let a crash produce
+    // Vercel's generic HTML error page.
+    try { setCors(res); } catch (_) {}
+    return res.status(500).json({ error: 'Unexpected server error: ' + (err?.message || String(err)) });
   }
 }
