@@ -405,6 +405,22 @@
     </div>
   </section>
 
+  <!-- ASK AI -->
+  <section class="view" id="view-ask">
+    <h2 class="section-title">Ask AI</h2>
+    <div class="calc-tip">Quick fitness and nutrition questions — powered by Google's free Gemini API through your own key. Not medical advice.</div>
+    <div class="card">
+      <label>Your question</label>
+      <textarea id="askInput" placeholder="e.g. Is 20g protein enough right after a workout?"></textarea>
+      <button class="primary" onclick="askAI()">Ask</button>
+    </div>
+    <div class="card" id="askAnswerCard" style="display:none;">
+      <label style="margin:0 0 8px;">Answer</label>
+      <p class="note" id="askAnswer" style="font-size:14px; color:var(--text); line-height:1.6;"></p>
+    </div>
+    <p class="note" id="askStatus"></p>
+  </section>
+
 </main>
 
 <nav>
@@ -432,6 +448,10 @@
     <svg class="ic" viewBox="0 0 24 24"><path d="M4 19V9M11 19V4M18 19v-7"/></svg>
     Progress
   </button>
+  <button onclick="switchTab('ask',this)">
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2 1.7-2 3.5M12 17h.01"/></svg>
+    Ask
+  </button>
 </nav>
 
 <script>
@@ -441,7 +461,8 @@ const SESSIONS = [
   'Day A — Upper Body + Core',
   'Day B — Pull + Single-Leg',
   'Day C — Lower Body + Engine',
-  'Home — Walk + Push-up'
+  'Home — Walk + Push-up',
+  'Walk'
 ];
 const todayISO = () => new Date().toISOString().slice(0,10);
 
@@ -837,6 +858,27 @@ async function purgeCloud(){
   if(apiEl) apiEl.value = cfg.apiBase || '';
   if(secEl) secEl.value = cfg.secret || '';
 })();
+
+// ---------- ask AI ----------
+async function askAI(){
+  const cfg = getCloudCfg();
+  const statusEl = document.getElementById('askStatus');
+  const cardEl = document.getElementById('askAnswerCard');
+  const ansEl = document.getElementById('askAnswer');
+  const q = document.getElementById('askInput').value.trim();
+  if(!q){ statusEl.textContent = 'Type a question first.'; statusEl.style.color = 'var(--bad)'; return; }
+  if(!cfg.apiBase){ statusEl.textContent = 'Set your API URL in Progress → Cloud Backup first.'; statusEl.style.color = 'var(--bad)'; return; }
+  statusEl.textContent = 'Thinking…'; statusEl.style.color = 'var(--text-dim)';
+  cardEl.style.display = 'none';
+  try{
+    const r = await fetch(cfg.apiBase + '/api/ask', { method:'POST', headers: cloudHeaders(), body: JSON.stringify({question:q}) });
+    const data = await r.json();
+    if(!r.ok) throw new Error(data.error || ('HTTP ' + r.status));
+    ansEl.textContent = data.answer;
+    cardEl.style.display = 'block';
+    statusEl.textContent = '';
+  }catch(e){ statusEl.textContent = 'Failed: ' + e.message; statusEl.style.color = 'var(--bad)'; }
+}
 
 refreshHeader();
 renderLogLists();
