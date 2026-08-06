@@ -19,6 +19,8 @@
     --accent-dim:#ff6a3d33;
     --good:#4ade80;
     --good-dim:#4ade8022;
+    --bad:#f87171;
+    --bad-dim:#f8717122;
     --mono:'JetBrains Mono',monospace;
     --disp:'Oswald',sans-serif;
     --body:'Inter',system-ui,sans-serif;
@@ -28,7 +30,6 @@
   body{padding-bottom:78px; min-height:100vh;}
   ::selection{background:var(--accent); color:#111;}
 
-  /* HEADER */
   header{
     padding:22px 18px 16px;
     background:linear-gradient(180deg,var(--bg-elev) 0%, var(--bg) 100%);
@@ -55,7 +56,6 @@
   h2.section-title{font-family:var(--disp); font-weight:600; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin:22px 0 10px;}
   h2.section-title:first-child{margin-top:0;}
 
-  /* CARDS */
   .card{background:var(--bg-elev); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px;}
   .day-card{background:var(--bg-elev); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:14px 16px; margin-bottom:10px;}
   .day-card.home{border-left-color:var(--good);}
@@ -66,7 +66,6 @@
   .ex-name{color:var(--text);}
   .ex-scheme{font-family:var(--mono); color:var(--text-dim); font-size:13px; white-space:nowrap; margin-left:12px;}
 
-  /* FORMS */
   label{display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-dim); margin:12px 0 6px;}
   label:first-child{margin-top:0;}
   input,select,textarea{
@@ -88,44 +87,49 @@
     padding:7px 10px; font-family:var(--mono); font-size:11px; cursor:pointer;
   }
 
-  /* LOG LIST */
   .entry{display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-top:1px solid var(--line); gap:10px;}
   .entry:first-child{border-top:none;}
   .entry-main{font-size:14px;}
   .entry-date{font-family:var(--mono); font-size:11px; color:var(--text-dim); display:block; margin-bottom:2px;}
-  .entry-val{font-family:var(--mono); font-weight:600; color:var(--accent);}
+  .entry-val{font-family:var(--mono); font-weight:600; color:var(--accent); white-space:nowrap;}
   .del{background:none; border:none; color:var(--text-dim); font-size:16px; cursor:pointer; padding:4px 8px;}
   .empty{color:var(--text-dim); font-size:13px; font-family:var(--mono); padding:14px 0; text-align:center;}
 
-  /* TOGGLE */
   .seg{display:flex; background:var(--bg-elev2); border:1px solid var(--line); border-radius:8px; padding:3px; margin-bottom:14px;}
-  .seg button{flex:1; background:none; border:none; color:var(--text-dim); font-family:var(--mono); font-size:12px; padding:8px; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:.05em;}
+  .seg button{flex:1; background:none; border:none; color:var(--text-dim); font-family:var(--mono); font-size:11px; padding:8px 4px; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:.04em;}
   .seg button.active{background:var(--accent); color:#151515; font-weight:600;}
 
   .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;}
+  .stat-grid.g4{grid-template-columns:1fr 1fr;}
   .stat{background:var(--bg-elev); border:1px solid var(--line); border-radius:10px; padding:12px 14px;}
   .stat .n{font-family:var(--disp); font-size:24px; color:var(--text);}
+  .stat .n.up{color:var(--good);}
+  .stat .n.down{color:var(--bad);}
   .stat .l{font-family:var(--mono); font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.08em; margin-top:2px;}
   canvas{max-width:100%;}
 
-  /* NAV */
   nav{
     position:fixed; bottom:0; left:0; right:0; background:var(--bg-elev);
     border-top:1px solid var(--line); display:flex; z-index:20;
     padding-bottom:env(safe-area-inset-bottom);
   }
   nav button{
-    flex:1; background:none; border:none; color:var(--text-dim); padding:11px 4px 9px;
-    font-family:var(--mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase;
+    flex:1; background:none; border:none; color:var(--text-dim); padding:10px 2px 8px;
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.03em; text-transform:uppercase;
     display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer;
   }
-  nav button .ic{width:20px; height:20px; display:block;}
+  nav button .ic{width:19px; height:19px; display:block;}
   nav button.active{color:var(--accent);}
   nav button.active svg{stroke:var(--accent);}
-  nav svg{stroke:var(--text-dim); fill:none; stroke-width:1.8; width:20px; height:20px;}
+  nav svg{stroke:var(--text-dim); fill:none; stroke-width:1.8; width:19px; height:19px;}
 
   .note{font-size:12px; color:var(--text-dim); line-height:1.5; margin-top:8px;}
   .calc-tip{background:var(--good-dim); border:1px solid var(--good); border-radius:8px; padding:10px 12px; font-size:12px; color:var(--good); margin-bottom:14px; line-height:1.5;}
+  .subview{display:none;}
+  .subview.active{display:block;}
+  .diff-row{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-top:1px solid var(--line); font-size:13px;}
+  .diff-row:first-child{border-top:none;}
+  .body-map{display:flex; justify-content:center; margin-bottom:14px;}
 </style>
 </head>
 <body>
@@ -204,37 +208,64 @@
 
   <!-- LOG -->
   <section class="view" id="view-log">
-    <h2 class="section-title">Log Bodyweight</h2>
-    <div class="card">
-      <div class="row2">
-        <div><label>Date</label><input type="date" id="wDate"></div>
-        <div><label>Weight (kg)</label><input type="number" step="0.1" id="wVal" placeholder="82.4"></div>
-      </div>
-      <button class="primary" onclick="addWeight()">Save Weight</button>
+    <div class="seg">
+      <button class="active" onclick="setLogTab('weight',this)">Weight</button>
+      <button onclick="setLogTab('workout',this)">Workout</button>
+      <button onclick="setLogTab('watch',this)">Watch</button>
     </div>
-    <div class="card" id="weightList"></div>
 
-    <h2 class="section-title">Log Workout</h2>
-    <div class="card">
-      <label>Session</label>
-      <select id="sDay">
-        <option>Day A — Push & Legs</option>
-        <option>Day B — Pull & Hinge</option>
-        <option>Day C — Full Body + Engine</option>
-        <option>Home — Walk + Push-up</option>
-      </select>
-      <label>Exercise</label>
-      <input type="text" id="sEx" placeholder="e.g. Goblet Squat">
-      <div class="row3">
-        <div><label>Sets</label><input type="number" id="sSets" placeholder="4"></div>
-        <div><label>Reps</label><input type="number" id="sReps" placeholder="10"></div>
-        <div><label>Weight (kg)</label><input type="number" id="sWeight" placeholder="16"></div>
+    <div class="subview active" id="log-weight">
+      <h2 class="section-title">Log Bodyweight</h2>
+      <div class="card">
+        <div class="row2">
+          <div><label>Date</label><input type="date" id="wDate"></div>
+          <div><label>Weight (kg)</label><input type="number" step="0.1" id="wVal" placeholder="82.4"></div>
+        </div>
+        <button class="primary" onclick="addWeight()">Save Weight</button>
       </div>
-      <label>Date</label>
-      <input type="date" id="sDate">
-      <button class="primary" onclick="addWorkout()">Save Set</button>
+      <div class="card" id="weightList"></div>
     </div>
-    <div class="card" id="workoutList"></div>
+
+    <div class="subview" id="log-workout">
+      <h2 class="section-title">Log Exercise / Set</h2>
+      <div class="card">
+        <label>Session</label>
+        <select id="sDay"></select>
+        <label>Exercise</label>
+        <input type="text" id="sEx" placeholder="e.g. Goblet Squat">
+        <div class="row3">
+          <div><label>Sets</label><input type="number" id="sSets" placeholder="4"></div>
+          <div><label>Reps</label><input type="number" id="sReps" placeholder="10"></div>
+          <div><label>Weight (kg)</label><input type="number" id="sWeight" placeholder="16"></div>
+        </div>
+        <label>Date</label>
+        <input type="date" id="sDate">
+        <button class="primary" onclick="addWorkout()">Save Set</button>
+      </div>
+      <div class="card" id="workoutList"></div>
+    </div>
+
+    <div class="subview" id="log-watch">
+      <h2 class="section-title">Log Watch Summary</h2>
+      <div class="calc-tip">Enter the summary numbers your watch shows for the session — active calories burned and total sets completed — even if you already logged exercises individually above.</div>
+      <div class="card">
+        <div class="row2">
+          <div><label>Date</label><input type="date" id="aDate"></div>
+          <div><label>Session</label><select id="aDay"></select></div>
+        </div>
+        <div class="row3">
+          <div><label>Active kcal</label><input type="number" id="aCal" placeholder="320"></div>
+          <div><label>Sets done</label><input type="number" id="aSets" placeholder="18"></div>
+          <div><label>Duration (min)</label><input type="number" id="aDur" placeholder="48"></div>
+        </div>
+        <button class="primary" onclick="addSession()">Save Watch Summary</button>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="n" id="activeToday">0</div><div class="l">active kcal today</div></div>
+        <div class="stat"><div class="n" id="activeWeek">0</div><div class="l">active kcal (7d)</div></div>
+      </div>
+      <div class="card" id="sessionList"></div>
+    </div>
   </section>
 
   <!-- CALORIES -->
@@ -305,6 +336,34 @@
     </div>
   </section>
 
+  <!-- BODY MEASUREMENTS -->
+  <section class="view" id="view-body">
+    <h2 class="section-title">Log Measurements</h2>
+    <div class="card">
+      <label>Date</label>
+      <input type="date" id="mDate">
+      <div class="row2">
+        <div><label>Chest (cm)</label><input type="number" step="0.1" id="mChest" placeholder="102"></div>
+        <div><label>Waist (cm)</label><input type="number" step="0.1" id="mWaist" placeholder="94"></div>
+      </div>
+      <div class="row2">
+        <div><label>Biceps L (cm)</label><input type="number" step="0.1" id="mBicepsL" placeholder="33"></div>
+        <div><label>Biceps R (cm)</label><input type="number" step="0.1" id="mBicepsR" placeholder="33.5"></div>
+      </div>
+      <div class="row2">
+        <div><label>Thigh L (cm)</label><input type="number" step="0.1" id="mThighL" placeholder="56"></div>
+        <div><label>Thigh R (cm)</label><input type="number" step="0.1" id="mThighR" placeholder="57"></div>
+      </div>
+      <button class="primary" onclick="addMeasurement()">Save Measurements</button>
+    </div>
+
+    <h2 class="section-title">Change Since First Entry</h2>
+    <div class="card" id="measureDiffCard"></div>
+
+    <h2 class="section-title">History</h2>
+    <div class="card" id="measureList"></div>
+  </section>
+
   <!-- PROGRESS -->
   <section class="view" id="view-prog">
     <div class="seg">
@@ -320,11 +379,30 @@
     <h2 class="section-title">Bodyweight</h2>
     <div class="card"><canvas id="weightChart" height="180"></canvas></div>
 
-    <h2 class="section-title">Calories</h2>
+    <h2 class="section-title">Calories In vs Active Calories Burned</h2>
     <div class="card"><canvas id="calChart" height="180"></canvas></div>
 
     <h2 class="section-title">Workout Volume (sets logged)</h2>
     <div class="card"><canvas id="volChart" height="180"></canvas></div>
+
+    <h2 class="section-title">Body Measurements (cm)</h2>
+    <div class="card"><canvas id="measureChart" height="180"></canvas></div>
+
+    <h2 class="section-title">Cloud Backup (MongoDB)</h2>
+    <div class="card">
+      <p class="note">Push your data to your own MongoDB database, pull it onto another device, or purge anything older than 3 months. One-time setup: see SETUP.md in the repo.</p>
+      <label>API URL</label>
+      <input type="text" id="cloudApi" placeholder="https://your-app.vercel.app">
+      <label>Passphrase</label>
+      <input type="password" id="cloudSecret" placeholder="your API_SECRET">
+      <button class="ghost" style="margin-top:10px;" onclick="saveCloudCfg()">Save Settings</button>
+      <div class="row2" style="margin-top:14px;">
+        <button class="primary" style="margin-top:0;" onclick="pushToCloud()">Push to Cloud</button>
+        <button class="primary" style="margin-top:0; background:var(--good);" onclick="pullFromCloud()">Pull from Cloud</button>
+      </div>
+      <button class="primary" style="margin-top:10px; background:var(--bad);" onclick="purgeCloud()">Purge Data Older Than 3 Months</button>
+      <p class="note" id="cloudStatus" style="margin-top:10px;"></p>
+    </div>
   </section>
 
 </main>
@@ -337,6 +415,10 @@
   <button onclick="switchTab('log',this)">
     <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
     Log
+  </button>
+  <button onclick="switchTab('body',this)">
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M7 21v-6a5 5 0 0 1 10 0v6M9 13v8M15 13v8"/></svg>
+    Body
   </button>
   <button onclick="switchTab('cal',this)">
     <svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12l-1 8H7L6 3z"/><path d="M6 11c0 6 1 10 6 10s6-4 6-10"/></svg>
@@ -355,6 +437,12 @@
 <script>
 const GOAL = 72;
 const START = 83;
+const SESSIONS = [
+  'Day A — Upper Body + Core',
+  'Day B — Pull + Single-Leg',
+  'Day C — Lower Body + Engine',
+  'Home — Walk + Push-up'
+];
 const todayISO = () => new Date().toISOString().slice(0,10);
 
 // ---------- storage ----------
@@ -363,11 +451,22 @@ const save = (k,v) => localStorage.setItem(k, JSON.stringify(v));
 let weights = load('wt_weights');
 let workouts = load('wt_workouts');
 let calories = load('wt_calories');
+let sessions = load('wt_sessions');       // watch summaries: active kcal + sets + duration
+let measurements = load('wt_measurements'); // body measurements
 
-// ---------- init dates ----------
+// ---------- init ----------
+function fillSessionSelects(){
+  ['sDay','aDay'].forEach(id=>{
+    const sel = document.getElementById(id);
+    sel.innerHTML = SESSIONS.map(s=>`<option>${s}</option>`).join('');
+  });
+}
+fillSessionSelects();
 document.getElementById('wDate').value = todayISO();
 document.getElementById('sDate').value = todayISO();
 document.getElementById('cDate').value = todayISO();
+document.getElementById('aDate').value = todayISO();
+document.getElementById('mDate').value = todayISO();
 document.getElementById('dateLabel').textContent = new Date().toLocaleDateString('en-CA',{weekday:'long', month:'short', day:'numeric'});
 
 // ---------- tabs ----------
@@ -377,8 +476,15 @@ function switchTab(name, btn){
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   if(name==='prog') renderCharts();
-  if(name==='log') renderLogLists();
+  if(name==='log'){ renderLogLists(); renderSessionList(); }
   if(name==='cal') renderCalorieView();
+  if(name==='body') renderMeasurements();
+}
+function setLogTab(name, btn){
+  document.querySelectorAll('#view-log .subview').forEach(v=>v.classList.remove('active'));
+  document.getElementById('log-'+name).classList.add('active');
+  document.querySelectorAll('#view-log .seg button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
 }
 
 // ---------- header gauge ----------
@@ -427,6 +533,39 @@ function addWorkout(){
 }
 function deleteWorkout(id){ workouts = workouts.filter(w=>w.id!==id); save('wt_workouts', workouts); renderLogLists(); }
 
+// ---------- watch summary (active kcal + sets) ----------
+function addSession(){
+  const date = document.getElementById('aDate').value || todayISO();
+  const day = document.getElementById('aDay').value;
+  const activeCal = parseInt(document.getElementById('aCal').value)||0;
+  const sets = parseInt(document.getElementById('aSets').value)||0;
+  const duration = parseInt(document.getElementById('aDur').value)||0;
+  if(!activeCal && !sets) return;
+  sessions.push({id:Date.now(), date, day, activeCal, sets, duration});
+  save('wt_sessions', sessions);
+  document.getElementById('aCal').value=''; document.getElementById('aSets').value=''; document.getElementById('aDur').value='';
+  renderSessionList();
+}
+function deleteSession(id){ sessions = sessions.filter(s=>s.id!==id); save('wt_sessions', sessions); renderSessionList(); }
+
+function renderSessionList(){
+  const today = todayISO();
+  const todayTotal = sessions.filter(s=>s.date===today).reduce((s,c)=>s+c.activeCal,0);
+  document.getElementById('activeToday').textContent = todayTotal;
+
+  const d7 = new Date(); d7.setDate(d7.getDate()-6);
+  const cutoff = d7.toISOString().slice(0,10);
+  const weekTotal = sessions.filter(s=>s.date>=cutoff).reduce((s,c)=>s+c.activeCal,0);
+  document.getElementById('activeWeek').textContent = weekTotal;
+
+  const list = document.getElementById('sessionList');
+  const sorted = [...sessions].sort((a,b)=> b.date.localeCompare(a.date) || b.id-a.id);
+  list.innerHTML = sorted.length ? sorted.map(s=>`
+    <div class="entry"><div class="entry-main"><span class="entry-date">${s.date} · ${s.day}</span>${s.activeCal} kcal active${s.sets?' · '+s.sets+' sets':''}${s.duration?' · '+s.duration+' min':''}</div>
+    <button class="del" onclick="deleteSession(${s.id})">✕</button></div>`).join('')
+    : '<div class="empty">No watch summaries logged yet</div>';
+}
+
 // ---------- calories ----------
 function addCalorie(){
   const date = document.getElementById('cDate').value || todayISO();
@@ -439,6 +578,63 @@ function addCalorie(){
   renderCalorieView();
 }
 function deleteCalorie(id){ calories = calories.filter(c=>c.id!==id); save('wt_calories', calories); renderCalorieView(); }
+
+// ---------- body measurements ----------
+function addMeasurement(){
+  const date = document.getElementById('mDate').value || todayISO();
+  const chest = parseFloat(document.getElementById('mChest').value)||null;
+  const waist = parseFloat(document.getElementById('mWaist').value)||null;
+  const bicepsL = parseFloat(document.getElementById('mBicepsL').value)||null;
+  const bicepsR = parseFloat(document.getElementById('mBicepsR').value)||null;
+  const thighL = parseFloat(document.getElementById('mThighL').value)||null;
+  const thighR = parseFloat(document.getElementById('mThighR').value)||null;
+  if(!chest && !waist && !bicepsL && !bicepsR && !thighL && !thighR) return;
+  measurements.push({id:Date.now(), date, chest, waist, bicepsL, bicepsR, thighL, thighR});
+  save('wt_measurements', measurements);
+  ['mChest','mWaist','mBicepsL','mBicepsR','mThighL','mThighR'].forEach(id=>document.getElementById(id).value='');
+  renderMeasurements();
+}
+function deleteMeasurement(id){ measurements = measurements.filter(m=>m.id!==id); save('wt_measurements', measurements); renderMeasurements(); }
+
+function fmtDiff(v){
+  if(v===null || isNaN(v)) return '<span style="color:var(--text-dim)">—</span>';
+  const cls = v>0 ? 'up' : (v<0 ? 'down' : '');
+  const sign = v>0 ? '+' : '';
+  return `<b class="${cls}" style="font-family:var(--mono)">${sign}${v.toFixed(1)} cm</b>`;
+}
+function avgPair(a,b){
+  if(a===null && b===null) return null;
+  if(a===null) return b;
+  if(b===null) return a;
+  return (a+b)/2;
+}
+function renderMeasurements(){
+  const sorted = [...measurements].sort((a,b)=> a.date.localeCompare(b.date));
+  const diffCard = document.getElementById('measureDiffCard');
+  if(sorted.length < 2){
+    diffCard.innerHTML = '<div class="empty">Log at least two entries to see change over time</div>';
+  } else {
+    const first = sorted[0], last = sorted[sorted.length-1];
+    const rows = [
+      ['Chest', last.chest!=null && first.chest!=null ? last.chest-first.chest : null],
+      ['Waist', last.waist!=null && first.waist!=null ? last.waist-first.waist : null],
+      ['Biceps L', last.bicepsL!=null && first.bicepsL!=null ? last.bicepsL-first.bicepsL : null],
+      ['Biceps R', last.bicepsR!=null && first.bicepsR!=null ? last.bicepsR-first.bicepsR : null],
+      ['Thigh L', last.thighL!=null && first.thighL!=null ? last.thighL-first.thighL : null],
+      ['Thigh R', last.thighR!=null && first.thighR!=null ? last.thighR-first.thighR : null],
+    ];
+    diffCard.innerHTML = `<p class="note" style="margin:0 0 10px;">From <b style="color:var(--text)">${first.date}</b> to <b style="color:var(--text)">${last.date}</b></p>` +
+      rows.map(([label,v])=>`<div class="diff-row"><span>${label}</span>${fmtDiff(v)}</div>`).join('');
+  }
+
+  const list = document.getElementById('measureList');
+  const rsorted = [...sorted].reverse();
+  list.innerHTML = rsorted.length ? rsorted.map(m=>`
+    <div class="entry"><div class="entry-main"><span class="entry-date">${m.date}</span>
+    ${m.chest!=null?'Chest '+m.chest+'cm  ':''}${m.waist!=null?'Waist '+m.waist+'cm  ':''}${(m.bicepsL!=null||m.bicepsR!=null)?'Biceps '+(m.bicepsL??'—')+'/'+(m.bicepsR??'—')+'cm  ':''}${(m.thighL!=null||m.thighR!=null)?'Thigh '+(m.thighL??'—')+'/'+(m.thighR??'—')+'cm':''}
+    </div><button class="del" onclick="deleteMeasurement(${m.id})">✕</button></div>`).join('')
+    : '<div class="empty">No measurements logged yet</div>';
+}
 
 // ---------- render lists ----------
 function renderLogLists(){
@@ -484,7 +680,7 @@ let range = 'week';
 let charts = {};
 function setRange(r, btn){
   range = r;
-  document.querySelectorAll('.seg button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#view-prog .seg button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   renderCharts();
 }
@@ -501,15 +697,19 @@ function renderCharts(){
   // weight
   const wMap = {};
   weights.forEach(w=>{ wMap[w.date]=w.value; });
-  let lastKnown = null;
-  const wData = labels.map(d=>{ if(wMap[d]!==undefined) lastKnown=wMap[d]; return wMap[d]!==undefined ? wMap[d] : null; });
+  const wData = labels.map(d=> wMap[d]!==undefined ? wMap[d] : null);
 
-  // calories
+  // calories in
   const cMap = {};
   calories.forEach(c=>{ cMap[c.date] = (cMap[c.date]||0) + c.value; });
   const cData = labels.map(d=> cMap[d] || 0);
 
-  // volume (count of sets logged per day)
+  // active calories burned (watch)
+  const aMap = {};
+  sessions.forEach(s=>{ aMap[s.date] = (aMap[s.date]||0) + s.activeCal; });
+  const aData = labels.map(d=> aMap[d] || 0);
+
+  // volume (sets logged per day, exercise log + watch summaries)
   const vMap = {};
   workouts.forEach(w=>{ vMap[w.date] = (vMap[w.date]||0) + (w.sets||1); });
   const vData = labels.map(d=> vMap[d] || 0);
@@ -538,8 +738,11 @@ function renderCharts(){
   if(charts.c) charts.c.destroy();
   charts.c = new Chart(document.getElementById('calChart'), {
     type:'bar',
-    data:{ labels:shortLabel, datasets:[{label:'kcal', data:cData, backgroundColor:'#ff6a3d99'}]},
-    options:{ plugins:{legend:{display:false}}, scales:{ x:{grid:{color:gridColor}}, y:{grid:{color:gridColor}} } }
+    data:{ labels:shortLabel, datasets:[
+      {label:'kcal in', data:cData, backgroundColor:'#ff6a3d99'},
+      {label:'active kcal', data:aData, backgroundColor:'#4ade8099'}
+    ]},
+    options:{ plugins:{legend:{labels:{boxWidth:10}}}, scales:{ x:{grid:{color:gridColor}}, y:{grid:{color:gridColor}} } }
   });
 
   if(charts.v) charts.v.destroy();
@@ -548,11 +751,98 @@ function renderCharts(){
     data:{ labels:shortLabel, datasets:[{label:'sets', data:vData, backgroundColor:'#4ade8099'}]},
     options:{ plugins:{legend:{display:false}}, scales:{ x:{grid:{color:gridColor}}, y:{grid:{color:gridColor}} } }
   });
+
+  // measurements chart (uses all history, not just the selected range)
+  const msorted = [...measurements].sort((a,b)=> a.date.localeCompare(b.date));
+  const mLabels = msorted.map(m=>m.date.slice(5));
+  if(charts.m) charts.m.destroy();
+  charts.m = new Chart(document.getElementById('measureChart'), {
+    type:'line',
+    data:{ labels:mLabels, datasets:[
+      {label:'Chest', data:msorted.map(m=>m.chest), borderColor:'#ff6a3d', spanGaps:true, tension:.3, pointRadius:3},
+      {label:'Waist', data:msorted.map(m=>m.waist), borderColor:'#f87171', spanGaps:true, tension:.3, pointRadius:3},
+      {label:'Biceps avg', data:msorted.map(m=>avgPair(m.bicepsL,m.bicepsR)), borderColor:'#4ade80', spanGaps:true, tension:.3, pointRadius:3},
+      {label:'Thigh avg', data:msorted.map(m=>avgPair(m.thighL,m.thighR)), borderColor:'#60a5fa', spanGaps:true, tension:.3, pointRadius:3}
+    ]},
+    options:{ plugins:{legend:{labels:{boxWidth:10}}}, scales:{ x:{grid:{color:gridColor}}, y:{grid:{color:gridColor}} } }
+  });
 }
+
+// ---------- cloud backup (MongoDB via your own API) ----------
+function getCloudCfg(){ return JSON.parse(localStorage.getItem('wt_cloud_cfg') || '{}'); }
+function saveCloudCfg(){
+  const apiBase = document.getElementById('cloudApi').value.trim().replace(/\/$/,'');
+  const secret = document.getElementById('cloudSecret').value.trim();
+  localStorage.setItem('wt_cloud_cfg', JSON.stringify({apiBase, secret}));
+  setCloudStatus('Settings saved.', false);
+}
+function cloudHeaders(){
+  const cfg = getCloudCfg();
+  const h = {'Content-Type':'application/json'};
+  if(cfg.secret) h['X-Api-Secret'] = cfg.secret;
+  return h;
+}
+function setCloudStatus(msg, isErr){
+  const el = document.getElementById('cloudStatus');
+  if(!el) return;
+  el.textContent = msg;
+  el.style.color = isErr ? 'var(--bad)' : 'var(--good)';
+}
+async function pushToCloud(){
+  const cfg = getCloudCfg();
+  if(!cfg.apiBase){ setCloudStatus('Set your API URL first.', true); return; }
+  setCloudStatus('Pushing…', false);
+  try{
+    const body = { weights, workouts, calories, sessions, measurements };
+    const r = await fetch(cfg.apiBase + '/api/sync', { method:'POST', headers: cloudHeaders(), body: JSON.stringify(body) });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    setCloudStatus('Pushed to cloud at ' + new Date(data.savedAt).toLocaleTimeString(), false);
+  }catch(e){ setCloudStatus('Push failed: ' + e.message, true); }
+}
+async function pullFromCloud(){
+  const cfg = getCloudCfg();
+  if(!cfg.apiBase){ setCloudStatus('Set your API URL first.', true); return; }
+  if(!confirm('This replaces the data on this device with what is stored in the cloud. Continue?')) return;
+  setCloudStatus('Pulling…', false);
+  try{
+    const r = await fetch(cfg.apiBase + '/api/sync', { headers: cloudHeaders() });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    weights = data.weights || []; workouts = data.workouts || []; calories = data.calories || [];
+    sessions = data.sessions || []; measurements = data.measurements || [];
+    save('wt_weights',weights); save('wt_workouts',workouts); save('wt_calories',calories);
+    save('wt_sessions',sessions); save('wt_measurements',measurements);
+    refreshHeader(); renderLogLists(); renderCalorieView(); renderSessionList(); renderMeasurements(); renderCharts();
+    setCloudStatus('Pulled latest cloud data.', false);
+  }catch(e){ setCloudStatus('Pull failed: ' + e.message, true); }
+}
+async function purgeCloud(){
+  const cfg = getCloudCfg();
+  if(!cfg.apiBase){ setCloudStatus('Set your API URL first.', true); return; }
+  if(!confirm('Permanently delete cloud records older than 3 months? This cannot be undone.')) return;
+  setCloudStatus('Purging…', false);
+  try{
+    const r = await fetch(cfg.apiBase + '/api/purge', { method:'POST', headers: cloudHeaders(), body: JSON.stringify({months:3}) });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    const total = Object.values(data.deleted).reduce((a,b)=>a+b,0);
+    setCloudStatus('Purged ' + total + ' record(s) older than ' + data.cutoff + '.', false);
+  }catch(e){ setCloudStatus('Purge failed: ' + e.message, true); }
+}
+(function initCloudCfg(){
+  const cfg = getCloudCfg();
+  const apiEl = document.getElementById('cloudApi');
+  const secEl = document.getElementById('cloudSecret');
+  if(apiEl) apiEl.value = cfg.apiBase || '';
+  if(secEl) secEl.value = cfg.secret || '';
+})();
 
 refreshHeader();
 renderLogLists();
 renderCalorieView();
+renderSessionList();
+renderMeasurements();
 </script>
 </body>
 </html>
